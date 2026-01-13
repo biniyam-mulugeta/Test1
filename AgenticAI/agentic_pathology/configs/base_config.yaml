@@ -1,0 +1,51 @@
+defaults:
+  - _self_
+
+experiment_name: "default_experiment"
+seed: 42
+output_dir: "outputs/${experiment_name}"
+
+data:
+  dataset_csv: ""
+  wsi_dir: ""
+  cytology_dir: ""
+  modality: "wsi"  # wsi or cytology
+  split_column: "split"
+  label_column: "label"
+  batch_size: 1
+  num_workers: 0
+
+tiling:
+  enabled: true
+  patch_size: 256
+  target_mpp: 0.5
+  tissue_threshold: 0.1
+  overlap: 0.0
+
+agents:
+  stain_agent:
+    enabled: true
+    normalization_method: "macenko"
+    target_image: "path/to/reference.png"
+  
+  morph_agent:
+    enabled: true
+    nuclei_detection: "stardist" # or classical
+  
+  texture_agent:
+    enabled: true
+
+primary_model:
+  name: "resnet50_mil"
+  backbone: "resnet50"
+  aggregator: "attention"
+
+training:
+  epochs: 20
+  learning_rate: 1e-4
+  weight_decay: 1e-5
+  fusion_method: "logistic" # logistic, xgboost, gating
+
+logging:
+  wandb: false
+  project: "agentic_pathology"

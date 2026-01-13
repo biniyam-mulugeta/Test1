@@ -1,0 +1,34 @@
+[project]
+name = "clinical_ai_research"
+version = "0.1.0"
+description = "Clinically deployable research prototype for multimodal segmentation and diagnosis."
+authors = [
+    {name = "Research Team", email = "research@hospital.edu"},
+]
+dependencies = [
+    "torch>=2.0.0",
+    "torchvision>=0.15.0",
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+    "monai>=1.3.0",  # SOTA for medical deep learning
+    "nibabel>=5.1.0", # NIfTI handling
+    "pydicom>=2.4.0", # DICOM handling
+    "fastapi>=0.100.0",
+    "uvicorn>=0.23.0",
+    "pyyaml>=6.0",
+    "scikit-learn>=1.3.0",
+    "matplotlib>=3.7.0",
+    "tqdm>=4.65.0",
+    "watchdog>=3.0.0", # For folder watcher
+    "pytest>=7.4.0",
+    "httpx>=0.24.0" # For testing API
+]
+requires-python = ">=3.10"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

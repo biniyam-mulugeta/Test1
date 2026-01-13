@@ -1,0 +1,27 @@
+defaults:
+  - base_config
+
+experiment_name: "thyroid_wsi_binary"
+
+data:
+  dataset_csv: "data/thyroid_dataset.csv"
+  wsi_dir: "/data/wsi/thyroid/"
+  modality: "wsi"
+
+primary_model:
+  backbone: "resnet50"
+  aggregator: "attention"
+
+agents:
+  stain_agent:
+    enabled: true
+    normalization_method: "macenko"
+  
+  morph_agent:
+    enabled: true
+  
+  texture_agent:
+    enabled: true
+
+training:
+  fusion_method: "gating"

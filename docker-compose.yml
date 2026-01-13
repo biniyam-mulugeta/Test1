@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  inference:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./outputs:/app/outputs
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [ gpu ]
+    environment:
+      - MODEL_PATH=/app/outputs/best_model.pth
+
+  adapter:
+    build: .
+    command: python src/deploy/adapter.py
+    volumes:
+      - ./hospital_inbox:/app/hospital_inbox
+      - ./hospital_outbox:/app/hospital_outbox
+    depends_on:
+      - inference
+    environment:
+      - API_URL=http://inference:8000
